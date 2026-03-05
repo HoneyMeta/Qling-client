@@ -1,4 +1,4 @@
-# Dependencies
+﻿# Dependencies
 node_modules/
 
 # Build output
@@ -11,6 +11,7 @@ release/
 *.local
 .env
 .env.*
+!.env.example
 
 # Logs
 logs/
@@ -41,3 +42,4 @@ Thumbs.db
 *.snap
 *.deb
 *.rpm
+
