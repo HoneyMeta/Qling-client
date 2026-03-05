@@ -1,0 +1,463 @@
+/* ============================================
+   系统监控面板样式 - 收起/展开版本
+   ============================================ */
+
+.system-monitor-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary, #FFFFFF);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm, 0 2px 4px rgba(0, 0, 0, 0.04));
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* 收起状态 */
+.system-monitor-panel.collapsed {
+  width: 60px;
+  padding: 12px 8px;
+}
+
+/* 展开状态 */
+.system-monitor-panel.expanded {
+  width: 320px;
+  padding: 0;
+}
+
+/* ============================================
+   收起状态 - 图标列表
+   ============================================ */
+
+.monitor-icons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.monitor-icon-item {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.monitor-icon-item:hover {
+  transform: scale(1.05);
+}
+
+.icon-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  color: var(--text-secondary, #64748B);
+}
+
+.icon-wrapper:hover {
+  background: var(--bg-secondary, #F8FAFC);
+  transform: scale(1.05);
+}
+
+.icon-wrapper svg {
+  width: 24px;
+  height: 24px;
+}
+
+.icon-value {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary, #1E293B) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.icon-value-small {
+  font-size: 9px !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary, #64748B) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  white-space: nowrap;
+}
+
+/* 图标颜色 */
+.cpu-icon {
+  color: #4096ff;
+}
+
+.memory-icon {
+  color: #722ed1;
+}
+
+.disk-icon {
+  color: #52c41a;
+}
+
+.network-icon {
+  color: #13c2c2;
+}
+
+.gpu-icon {
+  color: #9254de;
+}
+
+/* 展开/收起按钮 */
+.expand-toggle-btn,
+.collapse-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: var(--bg-secondary, #F8FAFC);
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-secondary, #64748B);
+  transition: all 0.2s ease;
+  margin-top: 8px;
+}
+
+.expand-toggle-btn:hover,
+.collapse-btn:hover {
+  background: var(--primary-50, #EEF2FF);
+  color: var(--primary-500, #667eea);
+  transform: scale(1.05);
+}
+
+/* ============================================
+   展开状态 - 完整面板
+   ============================================ */
+
+.monitor-expanded {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.monitor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid var(--border-light, #E2E8F0);
+}
+
+.monitor-header h3 {
+  margin: 0;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary, #1E293B) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.monitor-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  overflow-y: auto;
+  max-height: calc(100vh - 200px);
+}
+
+/* 监控项 */
+.monitor-item {
+  background: var(--bg-secondary, #F8FAFC);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.monitor-item.expandable {
+  cursor: pointer;
+}
+
+.monitor-item.expandable:hover {
+  background: var(--bg-tertiary, #F1F5F9);
+}
+
+.monitor-item.expanded {
+  background: var(--bg-primary, #FFFFFF);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 监控摘要 */
+.monitor-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+}
+
+/* 监控图表区域 */
+.monitor-chart {
+  width: 80px;
+  height: 50px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.monitor-chart canvas {
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* 内存/磁盘进度条 */
+.memory-bar-mini,
+.disk-bar-mini {
+  width: 80px;
+  height: 8px;
+  background: var(--bg-tertiary, #E2E8F0);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.memory-bar-fill-mini,
+.disk-bar-fill-mini {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+/* 网络图标 */
+.network-icon {
+  font-size: 28px;
+  opacity: 0.8;
+}
+
+/* 监控信息 */
+.monitor-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.monitor-title {
+  font-size: 12px !important;
+  color: var(--text-secondary, #64748B) !important;
+  font-weight: 500 !important;
+  margin-bottom: 2px;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.monitor-value {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary, #1E293B) !important;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.monitor-speed {
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  color: var(--text-tertiary, #94A3B8) !important;
+}
+
+.monitor-percent {
+  font-size: 11px !important;
+  color: var(--text-tertiary, #94A3B8) !important;
+}
+
+.monitor-sub {
+  font-size: 11px !important;
+  color: var(--text-tertiary, #94A3B8) !important;
+  margin-top: 2px;
+}
+
+.io-label {
+  color: var(--primary-500, #667eea);
+  font-weight: 600;
+  margin-right: 2px;
+}
+
+/* 展开图标 */
+.monitor-expand-icon {
+  font-size: 10px;
+  color: var(--text-tertiary, #94A3B8);
+  transition: transform 0.3s ease;
+  padding: 4px;
+}
+
+.monitor-item.expanded .monitor-expand-icon {
+  transform: rotate(180deg);
+}
+
+/* 监控详情 */
+.monitor-details {
+  padding: 12px;
+  border-top: 1px solid var(--border-light, #E2E8F0);
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 大图表 */
+.detail-chart-large {
+  margin-bottom: 12px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-secondary, #F8FAFC);
+}
+
+.detail-chart-large canvas {
+  width: 100%;
+  height: 100px;
+  display: block;
+}
+
+/* 详情网格 */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  background: var(--bg-secondary, #F8FAFC);
+  border-radius: 6px;
+}
+
+.detail-label {
+  font-size: 11px !important;
+  color: var(--text-tertiary, #94A3B8) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.detail-value {
+  font-size: 12px !important;
+  color: var(--text-primary, #1E293B) !important;
+  font-weight: 500 !important;
+  word-break: break-all;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* 磁盘列表 */
+.disks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.disk-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  background: var(--bg-secondary, #F8FAFC);
+  border-radius: 6px;
+}
+
+.disk-item-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.disk-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.disk-item-name {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--text-primary, #1E293B) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.disk-item-size {
+  font-size: 11px !important;
+  color: var(--text-tertiary, #94A3B8) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.disk-item-bar {
+  width: 60px;
+  height: 6px;
+  background: var(--bg-tertiary, #E2E8F0);
+  border-radius: 3px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.disk-item-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.disk-item-percent {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary, #64748B) !important;
+  width: 36px;
+  text-align: right;
+  flex-shrink: 0;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .system-monitor-panel.collapsed {
+    width: 100%;
+    padding: 8px;
+  }
+
+  .monitor-icons {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 8px;
+  }
+
+  .system-monitor-panel.expanded {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .monitor-summary {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .monitor-chart {
+    width: 60px;
+    height: 40px;
+  }
+
+  .memory-bar-mini,
+  .disk-bar-mini {
+    width: 60px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}

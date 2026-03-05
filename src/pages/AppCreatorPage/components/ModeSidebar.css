@@ -1,0 +1,97 @@
+/* 模式侧边栏样式 - 浅色主题 */
+
+.creator-mode-sidebar {
+  width: 200px;
+  flex-shrink: 0;
+  background: var(--bg-primary, #FFFFFF);
+  border-right: 1px solid var(--border-color, #E2E8F0);
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.creator-mode-sidebar.disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.mode-section {
+  margin-bottom: 20px;
+}
+
+.mode-section h4 {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary, #64748B);
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mode-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.creator-mode-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg-tertiary, #F1F5F9);
+  border: 1px solid var(--border-light, #E2E8F0);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.creator-mode-btn:hover {
+  background: var(--bg-hover, #E2E8F0);
+  border-color: var(--border-color, #CBD5E1);
+}
+
+.creator-mode-btn.active {
+  background: var(--primary-light, #DBEAFE);
+  border-color: var(--primary-color, #3B82F6);
+}
+
+.creator-mode-btn .mode-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.creator-mode-btn .mode-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.creator-mode-btn .mode-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary, #1E293B);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.creator-mode-btn .mode-desc {
+  font-size: 11px;
+  color: var(--text-secondary, #64748B);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.creator-mode-btn.active .mode-name {
+  color: var(--primary-color, #3B82F6);
+}
+
+.creator-mode-btn.active .mode-desc {
+  color: var(--primary-color, #3B82F6);
+  opacity: 0.7;
+}

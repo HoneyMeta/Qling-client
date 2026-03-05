@@ -1,0 +1,61 @@
+/* ============================================
+   右键菜单样式
+   ============================================ */
+
+.context-menu {
+  background: var(--bg-primary, #FFFFFF);
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg, 0 4px 20px rgba(0, 0, 0, 0.15));
+  min-width: 150px;
+  z-index: 1000;
+  overflow: hidden;
+  animation: contextMenuFadeIn 0.15s ease;
+}
+
+@keyframes contextMenuFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.context-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  font-size: 13px !important;
+  color: #1E293B !important;
+  cursor: pointer;
+  transition: background 0.15s;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.context-menu-item:hover {
+  background: var(--bg-tertiary, #F1F5F9);
+}
+
+.context-menu-item.danger {
+  color: var(--error-color, #EF4444);
+}
+
+.context-menu-item.danger:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.context-menu-icon {
+  font-size: 14px;
+  width: 20px;
+  text-align: center;
+}
+
+.context-menu-divider {
+  height: 1px;
+  background: var(--border-color, #E2E8F0);
+  margin: 4px 0;
+}

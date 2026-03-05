@@ -1,0 +1,101 @@
+/* 上传模式样式 - 浅色主题 */
+
+.creator-upload-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  gap: 32px;
+  background: var(--bg-secondary, #F8FAFC);
+}
+
+.upload-zone {
+  width: 100%;
+  max-width: 500px;
+  padding: 48px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg-primary, #FFFFFF);
+  border: 2px dashed var(--border-color, #CBD5E1);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.05));
+}
+
+.upload-zone.dragover {
+  background: var(--primary-light, #DBEAFE);
+  border-color: var(--primary-color, #3B82F6);
+}
+
+.upload-zone .upload-icon {
+  font-size: 64px;
+  margin-bottom: 8px;
+}
+
+.upload-zone h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary, #1E293B);
+}
+
+.upload-zone p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary, #64748B);
+}
+
+.upload-zone .action-btn {
+  margin-top: 8px;
+  padding: 12px 32px;
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--gradient-primary, linear-gradient(135deg, #667eea 0%, #764ba2 100%));
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.upload-zone .action-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.upload-tips {
+  width: 100%;
+  max-width: 500px;
+  padding: 20px 24px;
+  background: var(--bg-primary, #FFFFFF);
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.05));
+}
+
+.upload-tips h4 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary, #1E293B);
+}
+
+.upload-tips ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.upload-tips li {
+  font-size: 13px;
+  color: var(--text-secondary, #64748B);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.upload-tips li:last-child {
+  margin-bottom: 0;
+}

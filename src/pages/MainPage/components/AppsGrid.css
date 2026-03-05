@@ -1,0 +1,36 @@
+/* ============================================
+   应用网格样式
+   ============================================ */
+
+.apps-grid-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+.apps-grid-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.apps-count {
+  font-size: 13px !important;
+  color: #64748B !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 16px;
+}
+
+@media (min-width: 600px) {
+  .apps-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+}

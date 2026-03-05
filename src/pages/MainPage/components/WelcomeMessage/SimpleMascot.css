@@ -1,0 +1,249 @@
+/* 简约机器人吉祥物样式 */
+
+.simple-mascot {
+  width: 80px;
+  height: 80px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.simple-mascot:hover {
+  transform: scale(1.05);
+}
+
+.simple-mascot.static {
+  cursor: default;
+}
+
+.mascot-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 背景光晕 */
+.mascot-glow {
+  fill: rgba(16, 185, 129, 0.15);
+  transition: fill 0.3s ease;
+}
+
+.simple-mascot.hovered .mascot-glow {
+  fill: rgba(16, 185, 129, 0.25);
+}
+
+.simple-mascot.generating .mascot-glow {
+  animation: glow-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    fill: rgba(16, 185, 129, 0.15);
+    transform: scale(1);
+  }
+  50% {
+    fill: rgba(16, 185, 129, 0.3);
+    transform: scale(1.02);
+  }
+}
+
+/* 身体 */
+.mascot-body {
+  fill: #10B981;
+  transition: fill 0.3s ease;
+}
+
+.simple-mascot.hovered .mascot-body {
+  fill: #059669;
+}
+
+.simple-mascot.generating .mascot-body {
+  animation: body-breathe 2s ease-in-out infinite;
+}
+
+@keyframes body-breathe {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.02);
+  }
+}
+
+/* 天线 */
+.mascot-antenna {
+  transform-origin: 40px 20px;
+}
+
+.simple-mascot.hovered .mascot-antenna {
+  animation: antenna-wobble 0.5s ease-in-out;
+}
+
+.simple-mascot.generating .mascot-antenna {
+  animation: antenna-bounce 1s ease-in-out infinite;
+}
+
+@keyframes antenna-wobble {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes antenna-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* 天线顶端 */
+.mascot-antenna-tip {
+  fill: #34D399;
+  transition: fill 0.3s ease;
+}
+
+.simple-mascot.generating .mascot-antenna-tip {
+  animation: tip-glow 0.8s ease-in-out infinite;
+}
+
+@keyframes tip-glow {
+  0%, 100% {
+    fill: #34D399;
+  }
+  50% {
+    fill: #6EE7B7;
+  }
+}
+
+/* 眼睛 */
+.mascot-eye {
+  fill: white;
+}
+
+.mascot-pupil {
+  fill: #1E293B;
+  transition: transform 0.2s ease;
+}
+
+.simple-mascot.hovered .mascot-pupil {
+  animation: pupil-look 2s ease-in-out infinite;
+}
+
+.simple-mascot.generating .mascot-eyes {
+  animation: eyes-blink 3s ease-in-out infinite;
+}
+
+@keyframes pupil-look {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(2px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes eyes-blink {
+  0%, 45%, 55%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* 嘴巴 */
+.mascot-mouth {
+  transition: d 0.3s ease;
+}
+
+.simple-mascot.generating .mascot-mouth {
+  animation: mouth-talk 0.4s ease-in-out infinite;
+}
+
+@keyframes mouth-talk {
+  0%, 100% {
+    d: path("M32 52 Q40 58 48 52");
+  }
+  50% {
+    d: path("M32 52 Q40 54 48 52");
+  }
+}
+
+/* 脸颊红晕 */
+.mascot-blush {
+  fill: rgba(255, 182, 193, 0.6);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.simple-mascot.hovered .mascot-blush {
+  opacity: 1;
+}
+
+.simple-mascot.generating .mascot-blush {
+  opacity: 0.8;
+  animation: blush-pulse 2s ease-in-out infinite;
+}
+
+@keyframes blush-pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* 加载动画点 */
+.loading-dot {
+  fill: #10B981;
+}
+
+.loading-dot.dot-1 {
+  animation: dot-bounce 1.2s ease-in-out infinite;
+  animation-delay: 0s;
+}
+
+.loading-dot.dot-2 {
+  animation: dot-bounce 1.2s ease-in-out infinite;
+  animation-delay: 0.2s;
+}
+
+.loading-dot.dot-3 {
+  animation: dot-bounce 1.2s ease-in-out infinite;
+  animation-delay: 0.4s;
+}
+
+@keyframes dot-bounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+/* 整体浮动动画 */
+.simple-mascot:not(.generating) .mascot-svg {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}

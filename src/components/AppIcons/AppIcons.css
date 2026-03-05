@@ -1,0 +1,17 @@
+/* 应用图标样式 */
+
+.app-icon {
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.app-icon:hover {
+  transform: scale(1.05);
+}
+
+.app-icon-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}

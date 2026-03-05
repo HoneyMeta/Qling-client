@@ -1,0 +1,546 @@
+/* 注册表清理小应用样式 */
+
+/* 注册表容器 */
+.registry-active {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.registry-cleaner-wrapper {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-secondary, #f8f9fa);
+  border-radius: 8px;
+  overflow: hidden;
+  height: 100%;
+}
+
+/* 头部 */
+.registry-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--bg-tertiary, #f0f0f0);
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+}
+
+.registry-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #1E293B !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.registry-icon {
+  font-size: 18px;
+}
+
+.registry-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.reg-btn {
+  padding: 6px 12px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 6px !important;
+  background: #FFFFFF !important;
+  cursor: pointer;
+  font-size: 12px !important;
+  color: #1E293B !important;
+  transition: all 0.15s;
+}
+
+.reg-btn:hover:not(:disabled) {
+  background: var(--hover-bg, #f0f0f0);
+}
+
+.reg-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.reg-btn.primary {
+  background: var(--primary-color, #2196F3);
+  color: white;
+  border-color: var(--primary-color, #2196F3);
+}
+
+.reg-btn.primary:hover:not(:disabled) {
+  background: var(--primary-hover, #1976D2);
+}
+
+.reg-btn.ai {
+  background: var(--ai-color, #9C27B0);
+  color: white;
+  border-color: var(--ai-color, #9C27B0);
+}
+
+.reg-btn.ai:hover:not(:disabled) {
+  background: var(--ai-hover, #7B1FA2);
+}
+
+.reg-btn.smart {
+  background: linear-gradient(135deg, #9C27B0, #673AB7) !important;
+  color: white !important;
+  border-color: #9C27B0 !important;
+}
+
+.reg-btn.smart:hover:not(:disabled) {
+  background: linear-gradient(135deg, #7B1FA2, #512DA8) !important;
+}
+
+.reg-collapse-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-secondary, #666);
+  transition: all 0.15s;
+}
+
+.reg-collapse-btn:hover {
+  background: var(--hover-bg, rgba(0, 0, 0, 0.05));
+}
+
+/* 可折叠区域 */
+.registry-collapsible {
+  display: block;
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 信息区 */
+.registry-info {
+  padding: 8px 16px;
+  background: var(--info-bg, rgba(33, 150, 243, 0.1));
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+}
+
+.registry-info p {
+  margin: 0;
+  font-size: 12px !important;
+  color: #64748B !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* 分类选择 */
+.registry-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+}
+
+.registry-category {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.reg-cat-check {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.registry-category label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.cat-icon {
+  font-size: 14px;
+}
+
+.cat-name {
+  font-weight: 500 !important;
+  color: #1E293B !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.cat-desc {
+  color: var(--text-tertiary, #999);
+  font-size: 11px;
+}
+
+/* 结果区 */
+.registry-results {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+/* 注册表组 */
+.registry-group {
+  margin-bottom: 8px;
+  background: white;
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.reg-group-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bg-tertiary, #f5f5f5);
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+}
+
+.reg-group-check {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.reg-group-icon {
+  font-size: 14px;
+}
+
+.reg-group-name {
+  flex: 1;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #1E293B !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.reg-group-count {
+  font-size: 11px;
+  color: var(--text-tertiary, #999);
+}
+
+/* 注册表项 */
+.reg-group-items {
+  padding: 4px 8px;
+}
+
+.reg-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.reg-item:hover {
+  background: var(--hover-bg, rgba(0, 0, 0, 0.03));
+}
+
+.reg-item-check {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.reg-item-name {
+  flex: 1;
+  font-size: 11px !important;
+  color: #64748B !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.reg-item-more {
+  padding: 4px 8px;
+  font-size: 11px;
+  color: var(--text-tertiary, #999);
+  font-style: italic;
+}
+
+/* 状态栏 */
+.registry-status {
+  padding: 8px 16px;
+  font-size: 12px !important;
+  color: #64748B !important;
+  background: #F8FAFC;
+  border-top: 1px solid #E2E8F0;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* 空状态 */
+.registry-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  color: var(--text-tertiary, #999);
+  font-size: 13px;
+}
+
+/* 扫描状态 */
+.registry-scanning {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 32px;
+  color: var(--text-secondary, #666);
+  font-size: 13px;
+}
+
+/* 错误状态 */
+.registry-error {
+  padding: 32px;
+  text-align: center;
+  color: var(--error-color, #f44336);
+  font-size: 13px;
+}
+
+/* 加载动画 */
+.loading-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border-color, #e0e0e0);
+  border-top-color: var(--primary-color, #2196F3);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 拖拽分隔条 */
+.chat-disk-resize-handle {
+  height: 8px;
+  cursor: row-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  transition: background-color 0.15s;
+}
+
+.chat-disk-resize-handle:hover,
+.chat-disk-resize-handle.dragging {
+  background: var(--hover-bg, rgba(0, 0, 0, 0.05));
+}
+
+.resize-handle-bar {
+  width: 40px;
+  height: 4px;
+  background: var(--border-color, #ddd);
+  border-radius: 2px;
+}
+
+/* 暗色主题适配 */
+@media (prefers-color-scheme: dark) {
+  .registry-cleaner-wrapper {
+    background: var(--bg-secondary, #1e1e1e);
+  }
+
+  .registry-header {
+    background: var(--bg-tertiary, #252525);
+    border-bottom-color: var(--border-color, #333);
+  }
+
+  .registry-title {
+    color: var(--text-primary, #e0e0e0);
+  }
+
+  .reg-btn {
+    background: var(--bg-tertiary, #252525);
+    border-color: var(--border-color, #444);
+    color: var(--text-primary, #e0e0e0);
+  }
+
+  .reg-btn:hover:not(:disabled) {
+    background: var(--hover-bg, #333);
+  }
+
+  .reg-collapse-btn {
+    border-color: var(--border-color, #444);
+    color: var(--text-secondary, #aaa);
+  }
+
+  .registry-info {
+    background: var(--info-bg, rgba(33, 150, 243, 0.15));
+    border-bottom-color: var(--border-color, #333);
+  }
+
+  .registry-categories {
+    border-bottom-color: var(--border-color, #333);
+  }
+
+  .cat-name {
+    color: var(--text-primary, #e0e0e0);
+  }
+
+  .registry-group {
+    background: var(--bg-tertiary, #252525);
+    border-color: var(--border-color, #333);
+  }
+
+  .reg-group-header {
+    background: var(--bg-secondary, #1e1e1e);
+    border-bottom-color: var(--border-color, #333);
+  }
+
+  .reg-group-name {
+    color: var(--text-primary, #e0e0e0);
+  }
+
+  .reg-item:hover {
+    background: var(--hover-bg, rgba(255, 255, 255, 0.05));
+  }
+
+  .reg-item-name {
+    color: var(--text-secondary, #aaa);
+  }
+
+  .registry-status {
+    background: var(--bg-tertiary, #252525);
+    border-top-color: var(--border-color, #333);
+  }
+
+  .resize-handle-bar {
+    background: var(--border-color, #444);
+  }
+}
+
+/* Checkbox 多选控件样式 */
+.control-checkbox-group {
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--bg-secondary, #f8f9fa);
+  border-radius: 8px;
+  border: 1px solid var(--border-color, #e0e0e0);
+}
+
+.control-checkbox-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary, #1E293B);
+  margin-bottom: 10px;
+}
+
+.control-checkbox-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+}
+
+.control-checkbox-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg-primary, #ffffff);
+  border-radius: 6px;
+  border: 1px solid var(--border-color, #e0e0e0);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.control-checkbox-option:hover {
+  background: var(--hover-bg, #f0f4f8);
+  border-color: var(--primary-color, #2196F3);
+}
+
+.control-checkbox-option.checked {
+  background: rgba(33, 150, 243, 0.08);
+  border-color: var(--primary-color, #2196F3);
+}
+
+.control-checkbox-option input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  cursor: pointer;
+  flex-shrink: 0;
+  accent-color: var(--primary-color, #2196F3);
+  /* 确保checkbox可见 */
+  appearance: auto;
+  -webkit-appearance: checkbox;
+  border: 2px solid #64748B;
+  border-radius: 3px;
+  background: #ffffff;
+}
+
+.control-checkbox-option input[type="checkbox"]:checked {
+  background: var(--primary-color, #2196F3);
+  border-color: var(--primary-color, #2196F3);
+}
+
+.control-checkbox-option .checkbox-text {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-primary, #1E293B);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.control-checkbox-option .checkbox-desc {
+  font-size: 11px;
+  color: var(--text-tertiary, #94A3B8);
+  font-weight: normal;
+  display: block;
+}
+
+.control-checkbox-group .control-btn {
+  margin-top: 8px;
+}
+
+/* 暗色主题适配 - checkbox */
+@media (prefers-color-scheme: dark) {
+  .control-checkbox-group {
+    background: var(--bg-tertiary, #252525);
+    border-color: var(--border-color, #333);
+  }
+
+  .control-checkbox-label {
+    color: var(--text-primary, #e0e0e0);
+  }
+
+  .control-checkbox-option {
+    background: var(--bg-secondary, #1e1e1e);
+    border-color: var(--border-color, #444);
+  }
+
+  .control-checkbox-option:hover {
+    background: var(--hover-bg, #333);
+    border-color: var(--primary-color, #2196F3);
+  }
+
+  .control-checkbox-option.checked {
+    background: rgba(33, 150, 243, 0.15);
+    border-color: var(--primary-color, #2196F3);
+  }
+
+  .control-checkbox-option .checkbox-text {
+    color: var(--text-primary, #e0e0e0);
+  }
+}

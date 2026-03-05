@@ -1,0 +1,189 @@
+/* ============================================
+   应用卡片样式 - 完整重写
+   ============================================ */
+
+.app-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 12px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  min-width: 100px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.app-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: #CBD5E1;
+}
+
+.app-card:active {
+  transform: translateY(0);
+}
+
+.app-card.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+
+.app-card.pinned {
+  border: 2px solid #3B82F6;
+}
+
+.pin-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 12px;
+}
+
+.status-badge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.status-badge.status-pending {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.status-badge.status-approved {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.status-badge.status-rejected {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.status-badge.status-draft {
+  background: #E5E7EB;
+  color: #374151;
+}
+
+.upgrade-badge {
+  position: absolute;
+  top: 4px;
+  right: 28px;
+  font-size: 16px;
+  cursor: pointer;
+  animation: rotate 2s linear infinite;
+  transition: transform 0.2s ease;
+}
+
+.upgrade-badge:hover {
+  transform: scale(1.2);
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.app-card-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+/* 应用名称 - 强制显示 */
+.app-card-name {
+  display: block !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #1E293B !important;
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* 应用描述 - 强制显示 */
+.app-card-desc {
+  display: block !important;
+  font-size: 11px !important;
+  color: #64748B !important;
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 4px;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* 平台和官方徽章容器 */
+.app-card-badges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+/* 官方徽章 */
+.official-badge {
+  display: inline-block;
+  font-size: 9px;
+  padding: 2px 6px;
+  background: linear-gradient(135deg, #10B981 0%, #14B8A6 100%);
+  color: #FFFFFF;
+  border-radius: 4px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+}
+
+/* 平台徽章 */
+.platform-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+  color: #64748B;
+}
+
+.platform-badge:hover {
+  opacity: 1;
+  color: #334155;
+}
+
+/* 添加/商店卡片 */
+.app-card.app-card-add {
+  background: #F8FAFC;
+  border: 2px dashed #CBD5E1;
+}
+
+.app-card.app-card-add:hover {
+  background: #F1F5F9;
+  border-color: #3B82F6;
+}
+
+.app-card.app-card-add .app-card-icon {
+  opacity: 0.6;
+}

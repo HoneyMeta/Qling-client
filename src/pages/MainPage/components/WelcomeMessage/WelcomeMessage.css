@@ -1,0 +1,234 @@
+/* 欢迎消息样式 */
+
+.welcome-message {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.welcome-avatar {
+  width: 48px;
+  height: 48px;
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #10B981 0%, #14B8A6 100%);
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.welcome-avatar-container {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.welcome-avatar-container:hover {
+  transform: scale(1.05);
+}
+
+.welcome-avatar-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 12px;
+}
+
+.welcome-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.welcome-text-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.welcome-text {
+  flex: 1;
+  font-size: 15px !important;
+  line-height: 1.6;
+  color: #1E293B !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.welcome-text.generating {
+  opacity: 0.6;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* 加载动画 - 动态跳动的点 */
+.welcome-text-loading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  min-height: 24px;
+}
+
+.welcome-text-loading .loading-dot {
+  width: 8px;
+  height: 8px;
+  background: #10B981;
+  border-radius: 50%;
+  animation: dot-jump 1.4s ease-in-out infinite;
+}
+
+.welcome-text-loading .loading-dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.welcome-text-loading .loading-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.welcome-text-loading .loading-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dot-jump {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+}
+
+.welcome-refresh-btn {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.welcome-refresh-btn:hover:not(:disabled) {
+  background: #F1F5F9;
+  border-color: #CBD5E1;
+  transform: translateY(-1px);
+}
+
+.welcome-refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.refresh-icon {
+  font-size: 14px;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.refresh-icon.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.welcome-error {
+  font-size: 12px;
+  color: #999;
+  margin-top: 8px;
+}
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quick-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #1E293B !important;
+  transition: all 0.2s;
+}
+
+.quick-action-btn:hover {
+  background: #F1F5F9;
+  border-color: #CBD5E1;
+  transform: translateY(-1px);
+}
+
+.quick-action-icon {
+  font-size: 16px;
+}
+
+.quick-action-text {
+  font-weight: 500;
+  color: #1E293B !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* AI-generated action buttons */
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.welcome-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1E293B !important;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.welcome-action-btn:hover {
+  background: linear-gradient(135deg, #10B981 0%, #14B8A6 100%);
+  border-color: transparent;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.welcome-action-btn:active {
+  transform: translateY(0);
+}

@@ -1,0 +1,193 @@
+/* 截图页面样式 */
+
+.screenshot-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  cursor: crosshair;
+  user-select: none;
+}
+
+.screenshot-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+.selection-area {
+  position: absolute;
+  border: 2px solid #4a90d9;
+  cursor: move;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
+}
+
+/* 调整大小手柄 */
+.resize-handle {
+  position: absolute;
+  background: #4a90d9;
+}
+
+/* 四角手柄 */
+.resize-handle.nw,
+.resize-handle.ne,
+.resize-handle.sw,
+.resize-handle.se {
+  width: 8px;
+  height: 8px;
+}
+
+.resize-handle.nw {
+  top: -4px;
+  left: -4px;
+  cursor: nw-resize;
+}
+
+.resize-handle.ne {
+  top: -4px;
+  right: -4px;
+  cursor: ne-resize;
+}
+
+.resize-handle.sw {
+  bottom: -4px;
+  left: -4px;
+  cursor: sw-resize;
+}
+
+.resize-handle.se {
+  bottom: -4px;
+  right: -4px;
+  cursor: se-resize;
+}
+
+/* 四边手柄 */
+.resize-handle.n,
+.resize-handle.s {
+  height: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+}
+
+.resize-handle.n {
+  top: -2px;
+  cursor: n-resize;
+}
+
+.resize-handle.s {
+  bottom: -2px;
+  cursor: s-resize;
+}
+
+.resize-handle.w,
+.resize-handle.e {
+  width: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 30px;
+}
+
+.resize-handle.w {
+  left: -2px;
+  cursor: w-resize;
+}
+
+.resize-handle.e {
+  right: -2px;
+  cursor: e-resize;
+}
+
+.size-tip {
+  position: absolute;
+  top: -28px;
+  left: 0;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.toolbar {
+  position: fixed;
+  display: flex;
+  gap: 4px;
+  background: #fff;
+  padding: 6px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  z-index: 1000;
+}
+
+.toolbar-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #666;
+  transition: all 0.15s;
+}
+
+.toolbar-btn:hover {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.toolbar-btn.primary {
+  background: #4a90d9;
+  color: #fff;
+}
+
+.toolbar-btn.primary:hover {
+  background: #3a7fc8;
+}
+
+.toolbar-btn.danger:hover {
+  background: #fee;
+  color: #e74c3c;
+}
+
+.toolbar-divider {
+  width: 1px;
+  background: #e0e0e0;
+  margin: 4px 2px;
+}
+
+.shortcut-tip {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: flex;
+  gap: 20px;
+  z-index: 100;
+}
+
+.shortcut-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.shortcut-key {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: monospace;
+}

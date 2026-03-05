@@ -1,0 +1,433 @@
+/* ============================================
+   登录弹窗样式 - 紧凑现代设计
+   ============================================ */
+
+/* 遮罩层 */
+.login-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(4px);
+}
+
+/* 弹窗主体 */
+.login-modal {
+  position: relative;
+  width: 380px;
+  max-width: 90vw;
+  max-height: 90vh;
+  background: #FFFFFF;
+  border-radius: 16px;
+  overflow-y: auto;
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 顶部渐变背景 - Green Theme */
+.login-modal-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(135deg, #10B981 0%, #14B8A6 50%, #0D9488 100%);
+  border-radius: 16px 16px 0 0;
+}
+
+/* 关闭按钮 */
+.login-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  z-index: 10;
+  transition: background 0.2s;
+}
+
+.login-modal-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.login-modal-close svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* 头部区域 */
+.login-modal-header {
+  position: relative;
+  padding: 20px 20px 16px;
+  text-align: center;
+  z-index: 5;
+}
+
+.login-logo {
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-logo img {
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(99, 102, 241, 0.3));
+}
+
+.login-logo svg {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto;
+  filter: drop-shadow(0 4px 12px rgba(99, 102, 241, 0.3));
+}
+
+.login-modal-header h2 {
+  color: #FFFFFF !important;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.login-subtitle {
+  color: #1E293B !important;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 8px;
+  display: inline-block;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 主体内容区域 */
+.login-modal-body {
+  padding: 16px 20px 20px;
+  background: #FFFFFF;
+}
+
+/* 标签页切换 */
+.login-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 3px;
+  background: #F1F5F9;
+  border-radius: 10px;
+}
+
+.login-tab {
+  flex: 1;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748B;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.login-tab:hover:not(.active) {
+  color: #475569;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.login-tab.active {
+  background: linear-gradient(135deg, #10B981 0%, #14B8A6 100%);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+/* 表单容器 */
+.login-form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 表单组 */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* 表单标签 */
+.form-label {
+  display: block !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #475569 !important;
+  margin: 0 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* 表单输入框 */
+.form-input {
+  display: block !important;
+  width: 100% !important;
+  height: 42px !important;
+  padding: 0 14px !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  line-height: 42px !important;
+  color: #1E293B !important;
+  background-color: #F8FAFC !important;
+  background-image: none !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 8px !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+}
+
+.form-input:focus {
+  border-color: #10B981 !important;
+  background-color: #FFFFFF !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12) !important;
+}
+
+.form-input::placeholder {
+  color: #94A3B8 !important;
+  opacity: 1 !important;
+  font-size: 13px !important;
+}
+
+/* 验证码输入区域 */
+.code-input-wrapper {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.code-input-wrapper .form-input {
+  flex: 1;
+}
+
+/* 密码输入区域 */
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrapper .form-input {
+  padding-right: 40px !important;
+}
+
+/* 密码可见性切换按钮 */
+.btn-toggle-password {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94A3B8;
+  transition: color 0.2s, background 0.2s;
+}
+
+.btn-toggle-password:hover {
+  color: #10B981;
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.btn-toggle-password svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 发送验证码按钮 */
+.btn-send-code {
+  flex-shrink: 0;
+  padding: 0 14px;
+  height: 42px;
+  border: none;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(20, 184, 166, 0.1) 100%);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #10B981;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.btn-send-code:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(20, 184, 166, 0.15) 100%);
+}
+
+.btn-send-code:disabled {
+  color: #94A3B8;
+  cursor: not-allowed;
+}
+
+/* 表单操作区 */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -6px;
+}
+
+/* 忘记密码按钮 */
+.btn-forgot-password {
+  padding: 2px 0;
+  border: none;
+  background: none;
+  color: #10B981;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-forgot-password:hover {
+  text-decoration: underline;
+}
+
+/* 密码强度指示器 */
+.password-strength {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.password-strength-bar {
+  flex: 1;
+  min-width: 60px;
+  height: 4px;
+  background: #E2E8F0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.password-strength-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.password-strength-label {
+  font-size: 11px;
+  font-weight: 500;
+  min-width: 32px;
+}
+
+.password-strength-tips {
+  font-size: 11px;
+  color: #94A3B8;
+  width: 100%;
+}
+
+/* 密码不匹配提示 */
+.password-mismatch {
+  font-size: 11px;
+  color: #EF4444;
+  margin-top: 2px;
+}
+
+/* 错误提示 */
+.login-error {
+  color: #EF4444;
+  font-size: 12px;
+  margin: 0;
+  padding: 8px 12px;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: 6px;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* 提交按钮 */
+.btn-login-submit {
+  width: 100%;
+  height: 42px;
+  padding: 0 20px;
+  border: none;
+  background: linear-gradient(135deg, #10B981 0%, #14B8A6 100%);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+  margin-top: 4px;
+}
+
+.btn-login-submit:hover:not(:disabled) {
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+  transform: translateY(-1px);
+}
+
+.btn-login-submit:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-login-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 返回登录按钮 */
+.btn-back-login {
+  width: 100%;
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  color: #64748B;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-back-login:hover {
+  background: #F8FAFC;
+  border-color: #CBD5E1;
+}

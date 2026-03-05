@@ -1,0 +1,367 @@
+/* ============================================
+   Qling Design System
+   ============================================ */
+
+/* 只导入Tailwind的utilities层，不导入base/preflight */
+@layer base, components, utilities;
+
+@import "tailwindcss/utilities" layer(utilities);
+
+/* ============================================
+   CSS Variables
+   ============================================ */
+:root {
+  /* Text Colors */
+  --text-primary: #1E293B;
+  --text-secondary: #64748B;
+  --text-tertiary: #94A3B8;
+  --text-inverse: #FFFFFF;
+
+  /* Background Colors */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8FAFC;
+  --bg-tertiary: #F1F5F9;
+  --bg-hover: #E2E8F0;
+  --hover-bg: rgba(0, 0, 0, 0.04);
+
+  /* Border Colors */
+  --border-color: #CBD5E1;
+  --border-light: #E2E8F0;
+
+  /* Primary Colors - Green Theme (matching logo) */
+  --primary-color: #10B981;
+  --primary-hover: #059669;
+  --primary-light: #D1FAE5;
+
+  /* Status Colors */
+  --success-color: #10B981;
+  --success-hover: #059669;
+  --warning-color: #F59E0B;
+  --warning-hover: #D97706;
+  --error-color: #EF4444;
+  --error-hover: #DC2626;
+  --info-color: #14B8A6;
+
+  /* Progress Bar */
+  --progress-bg: #E2E8F0;
+  --progress-fill: #10B981;
+
+  /* Drive/Disk specific */
+  --drive-bg: rgba(16, 185, 129, 0.05);
+
+  /* Gradients - Green Theme */
+  --gradient-primary: linear-gradient(135deg, #10B981 0%, #14B8A6 100%);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+
+  /* Layout */
+  --titlebar-height: 48px;
+}
+
+html.platform-darwin {
+  --titlebar-height: 52px;
+}
+
+/* ============================================
+   Base Reset
+   ============================================ */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: var(--text-primary);
+  }
+
+  body {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+    background: linear-gradient(135deg, #F0FDF4 0%, #ECFDF5 50%, #F0FDFA 100%);
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text-primary);
+  }
+
+  h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+  h3 { font-size: 18px; }
+  h4 { font-size: 16px; }
+  h5 { font-size: 14px; }
+  h6 { font-size: 13px; }
+
+  p, span, div {
+    color: inherit;
+  }
+
+  /* Links */
+  a {
+    color: var(--primary-color);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+  }
+
+  /* Lists */
+  ul, ol {
+    list-style: none;
+  }
+
+  /* Images */
+  img, svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* Tables */
+  table {
+    border-collapse: collapse;
+  }
+
+  /* ============================================
+     Form Elements - CRITICAL
+     ============================================ */
+
+  /* Labels */
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  /* All Input Types */
+  input,
+  textarea,
+  select {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-primary);
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--text-tertiary);
+    opacity: 1;
+  }
+
+  /* Checkbox and Radio - don't override */
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    accent-color: var(--primary-color);
+  }
+
+  /* Buttons */
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--text-primary);
+    background-color: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--text-tertiary);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+  }
+
+  /* Selection */
+  ::selection {
+    background: var(--primary-light);
+    color: var(--text-primary);
+  }
+}
+
+/* ============================================
+   Component Overrides - High Specificity
+   ============================================ */
+@layer components {
+  /* Force text visibility */
+  .form-label,
+  .app-card-name,
+  .app-card-desc,
+  .nav-label,
+  .setting-label-text,
+  .setting-label-desc,
+  .section-title,
+  .monitor-label,
+  .monitor-value,
+  .tree-name,
+  .tree-size,
+  .selected-info {
+    color: var(--text-primary) !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .app-card-desc,
+  .setting-label-desc,
+  .tree-size {
+    color: var(--text-secondary) !important;
+  }
+}
+
+/* ============================================
+   Animation Keyframes
+   ============================================ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   Q-App Custom HTML Container
+   ============================================ */
+.qapp-fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg-primary);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.qapp-back-btn {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 8px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  z-index: 10000;
+  transition: all 0.2s ease;
+}
+
+.qapp-back-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.qapp-content {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: 60px 20px 20px 20px;
+}
+
+/* 确保自定义应用内容可见 */
+.qapp-content > * {
+  display: block;
+  visibility: visible;
+}
+
+.qapp-content #qapp-meta {
+  display: none !important;
+}
+
+/* 确保计算器等自定义应用容器可见 */
+.qapp-content .calculator,
+.qapp-content > div:not(#qapp-meta) {
+  display: block !important;
+  visibility: visible !important;
+  width: 100%;
+  min-height: 100px;
+}

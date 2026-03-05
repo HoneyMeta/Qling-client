@@ -1,0 +1,41 @@
+appId: com.qling.assistant
+productName: Qling
+copyright: Copyright © 2026 Qling
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - "!node_modules/**/*"
+  - node_modules/**/*.node
+  - node_modules/@prisma/**/*
+  - node_modules/.prisma/**/*
+
+extraResources:
+  - from: src/assets/logo.png
+    to: logo.png
+
+asar: true
+compression: normal
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: "${productName}-Setup-${version}.${ext}"
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Qling
+  runAfterFinish: true

@@ -1,0 +1,225 @@
+/* 计划先行模式样式 - 浅色主题 */
+
+.creator-plan-mode {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+}
+
+.plan-chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-right: 1px solid var(--border-color, #E2E8F0);
+  background: var(--bg-secondary, #F8FAFC);
+}
+
+.plan-preview-area {
+  width: 400px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary, #FFFFFF);
+}
+
+.plan-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color, #E2E8F0);
+}
+
+.plan-header h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary, #64748B);
+}
+
+.plan-container {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.plan-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary, #94A3B8);
+}
+
+.plan-placeholder .plan-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.plan-placeholder p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* 计划内容 */
+.plan-content {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.plan-header-info {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-light, #E2E8F0);
+}
+
+.plan-header-info h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary, #1E293B);
+}
+
+.plan-header-info p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary, #64748B);
+}
+
+.plan-section {
+  margin-bottom: 20px;
+}
+
+.plan-section h4 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary, #1E293B);
+}
+
+.plan-section p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary, #64748B);
+  line-height: 1.5;
+}
+
+.plan-features {
+  margin: 0;
+  padding-left: 20px;
+  list-style-type: disc;
+}
+
+.plan-features li {
+  font-size: 13px;
+  color: var(--text-secondary, #64748B);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.plan-steps {
+  margin: 0;
+  padding-left: 20px;
+  list-style-type: decimal;
+}
+
+.plan-steps li {
+  font-size: 13px;
+  color: var(--text-secondary, #64748B);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.plan-steps li strong {
+  color: var(--text-primary, #1E293B);
+}
+
+.plan-steps li span {
+  color: var(--text-tertiary, #94A3B8);
+}
+
+/* 计划操作按钮 */
+.plan-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light, #E2E8F0);
+}
+
+.plan-actions .action-btn {
+  flex: 1;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.plan-actions .action-btn.secondary {
+  background: var(--bg-tertiary, #F1F5F9);
+  border: 1px solid var(--border-color, #E2E8F0);
+  color: var(--text-primary, #1E293B);
+}
+
+.plan-actions .action-btn.secondary:hover:not(:disabled) {
+  background: var(--bg-hover, #E2E8F0);
+}
+
+.plan-actions .action-btn.primary {
+  background: var(--gradient-primary, linear-gradient(135deg, #667eea 0%, #764ba2 100%));
+  color: #fff;
+}
+
+.plan-actions .action-btn.primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.plan-actions .action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 流式输出 */
+.plan-streaming {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-streaming-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-light, #E2E8F0);
+  color: var(--text-secondary, #64748B);
+  font-size: 13px;
+}
+
+.plan-streaming-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.plan-streaming-content pre {
+  margin: 0;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary, #64748B);
+  white-space: pre-wrap;
+  word-break: break-all;
+}

@@ -1,0 +1,245 @@
+/* 无 UI 模式样式 - 浅色主题 */
+
+.creator-noui-mode {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+}
+
+.creator-noui-area {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 32px;
+  overflow-y: auto;
+  background: var(--bg-secondary, #F8FAFC);
+}
+
+.noui-config {
+  width: 100%;
+  max-width: 500px;
+}
+
+.noui-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.noui-header .noui-icon {
+  font-size: 32px;
+}
+
+.noui-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary, #1E293B);
+}
+
+.noui-desc {
+  margin: 0 0 24px 0;
+  font-size: 14px;
+  color: var(--text-secondary, #64748B);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary, #64748B);
+  margin-bottom: 8px;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-family: inherit;
+  background: var(--bg-primary, #FFFFFF);
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: 8px;
+  color: var(--text-primary, #1E293B);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+  border-color: var(--primary-color, #3B82F6);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.form-group input[type="text"]::placeholder,
+.form-group textarea::placeholder {
+  color: var(--text-tertiary, #94A3B8);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* 图标选择器 */
+.icon-picker-mini {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-picker-mini input {
+  width: 60px;
+  text-align: center;
+  font-size: 24px;
+}
+
+.icon-presets-mini {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-presets-mini span {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  background: var(--bg-tertiary, #F1F5F9);
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.icon-presets-mini span:hover {
+  background: var(--bg-hover, #E2E8F0);
+  transform: scale(1.1);
+}
+
+/* 保存按钮 */
+.save-btn {
+  width: 100%;
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 500;
+  background: var(--gradient-primary, linear-gradient(135deg, #667eea 0%, #764ba2 100%));
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.save-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg, 0 10px 15px -3px rgb(0 0 0 / 0.1));
+}
+
+/* 预览区域 */
+.noui-preview-wrapper {
+  width: 350px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary, #FFFFFF);
+  border-left: 1px solid var(--border-color, #E2E8F0);
+}
+
+.noui-preview {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 16px;
+  background: var(--bg-secondary, #F8FAFC);
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.noui-preview-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--bg-primary, #FFFFFF);
+  border-bottom: 1px solid var(--border-color, #E2E8F0);
+}
+
+.preview-app-icon {
+  font-size: 24px;
+}
+
+.preview-app-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary, #1E293B);
+}
+
+.noui-preview-chat {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.noui-preview-chat .message {
+  max-width: 85%;
+}
+
+.noui-preview-chat .message.ai {
+  align-self: flex-start;
+}
+
+.noui-preview-chat .message-content {
+  padding: 12px 16px;
+  background: var(--bg-primary, #FFFFFF);
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: 12px;
+  border-bottom-left-radius: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary, #1E293B);
+}
+
+.noui-preview-input {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--bg-primary, #FFFFFF);
+  border-top: 1px solid var(--border-color, #E2E8F0);
+}
+
+.noui-preview-input input {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 13px;
+  background: var(--bg-primary, #FFFFFF);
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: 8px;
+  color: var(--text-primary, #1E293B);
+  outline: none;
+}
+
+.noui-preview-input input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--bg-tertiary, #F1F5F9);
+}
+
+.noui-preview-input button {
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--bg-tertiary, #F1F5F9);
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: 8px;
+  color: var(--text-tertiary, #94A3B8);
+  cursor: not-allowed;
+}

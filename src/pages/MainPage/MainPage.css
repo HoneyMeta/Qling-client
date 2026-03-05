@@ -1,0 +1,101 @@
+/* ============================================
+   主页面样式
+   ============================================ */
+
+.main-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-secondary, #F8FAFC);
+}
+
+.main-content {
+  flex: 1;
+  overflow: hidden;
+}
+
+.page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 主页布局 */
+.home-layout {
+  display: flex;
+  height: 100%;
+}
+
+.home-sidebar {
+  width: auto;
+  padding: 20px 10px;
+  border-right: 1px solid var(--border-color, #E2E8F0);
+  background: var(--bg-primary, #FFFFFF);
+  overflow: visible;
+  transition: width 0.3s ease;
+}
+
+.home-main {
+  flex: 1;
+  overflow: auto;
+  padding: 20px;
+}
+
+@media (max-width: 768px) {
+  .home-layout {
+    flex-direction: column;
+  }
+
+  .home-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color, #E2E8F0);
+    max-height: 200px;
+    padding: 10px;
+  }
+}
+
+/* 页面头部 */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--bg-primary, #FFFFFF);
+  border-bottom: 1px solid var(--border-color, #E2E8F0);
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: #1E293B !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.back-btn {
+  padding: 8px 16px !important;
+  border: none;
+  background: #F1F5F9 !important;
+  border-radius: 8px !important;
+  cursor: pointer;
+  font-size: 14px !important;
+  color: #1E293B !important;
+  transition: background 0.2s;
+}
+
+.back-btn:hover {
+  background: var(--bg-hover, #E2E8F0);
+}
+
+.page-content {
+  flex: 1;
+  padding: 20px;
+  overflow: auto;
+}
+
+/* 应用页面 */
+.page-app {
+  background: var(--bg-primary, #FFFFFF);
+}

@@ -1,0 +1,494 @@
+/* ========================================
+   Qling Assistant - Landing Pages
+   Professional green theme design
+   ======================================== */
+
+/* CSS Variables */
+:root {
+  --ql-accent: #10B981;
+  --ql-accent-dark: #059669;
+  --ql-accent-light: #D1FAE5;
+  --ql-accent-bg: #ECFDF5;
+  --ql-accent-glow: rgba(16, 185, 129, 0.15);
+  --ql-text-primary: #1E293B;
+  --ql-text-secondary: #64748B;
+  --ql-text-tertiary: #94A3B8;
+  --ql-bg-primary: #FFFFFF;
+  --ql-bg-secondary: #F8FAFC;
+  --ql-bg-warm: #F0FDF4;
+  --ql-border: #E2E8F0;
+  --ql-border-light: #F1F5F9;
+  --ql-shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.03);
+  --ql-shadow-md: 0 4px 20px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.03);
+  --ql-shadow-lg: 0 16px 48px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
+  --ql-shadow-accent: 0 4px 24px rgba(16, 185, 129, 0.2);
+  --ql-radius: 12px;
+  --ql-radius-lg: 20px;
+  --ql-radius-xl: 28px;
+  --ql-max-width: 1140px;
+  --ql-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Helvetica, Arial, sans-serif;
+  --ql-transition: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset & Base */
+.ql-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ql-bg-warm);
+  color: var(--ql-text-primary);
+  font-family: var(--ql-font);
+  position: relative;
+  z-index: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+.ql-page a { color: inherit; text-decoration: none; transition: color 0.25s var(--ql-transition); }
+.ql-page a:hover { color: inherit; }
+.ql-page h1, .ql-page h2, .ql-page h3, .ql-page h4, .ql-page p { margin: 0; }
+.ql-page *, .ql-page *::before, .ql-page *::after { box-sizing: border-box; }
+
+/* Header */
+.ql-header {
+  position: fixed; top: 0; left: 0; right: 0;
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  z-index: 1000; height: 64px;
+  display: flex; align-items: center;
+  transition: background 0.3s var(--ql-transition), box-shadow 0.3s var(--ql-transition);
+}
+
+.ql-header-inner {
+  max-width: var(--ql-max-width); width: 100%; margin: 0 auto; padding: 0 40px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.ql-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+
+.ql-brand-logo {
+  width: 36px; height: 36px;
+  background: linear-gradient(145deg, #34D399, #10B981);
+  border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 800; font-size: 17px;
+  box-shadow: 0 2px 10px rgba(16,185,129,0.3);
+  transition: transform 0.3s var(--ql-transition), box-shadow 0.3s var(--ql-transition);
+}
+
+.ql-brand:hover .ql-brand-logo {
+  transform: scale(1.05) rotate(-2deg);
+  box-shadow: 0 4px 16px rgba(16,185,129,0.4);
+}
+
+.ql-brand-name { font-size: 1.1rem; font-weight: 700; color: var(--ql-text-primary); letter-spacing: 0.03em; }
+
+.ql-nav { display: flex; align-items: center; gap: 6px; }
+
+.ql-nav-link {
+  padding: 8px 18px; border-radius: 10px; color: var(--ql-text-secondary);
+  font-size: 0.9rem; font-weight: 500; transition: all 0.25s var(--ql-transition);
+  text-decoration: none; position: relative;
+}
+
+.ql-nav-link:hover { background: var(--ql-accent-light); color: var(--ql-accent-dark); }
+
+/* Main */
+.ql-main { padding-top: 64px; flex: 1; }
+.ql-container { max-width: var(--ql-max-width); margin: 0 auto; padding: 0 40px; }
+
+/* Hero Section */
+.ql-hero {
+  background: linear-gradient(175deg, #ECFDF5 0%, #D1FAE5 40%, var(--ql-bg-warm) 100%);
+  padding: 120px 0 88px; text-align: center; position: relative; overflow: hidden;
+}
+
+.ql-hero::before {
+  content: ''; position: absolute; top: -200px; right: -150px; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 65%); pointer-events: none;
+}
+
+.ql-hero::after {
+  content: ''; position: absolute; bottom: -150px; left: -100px; width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(52,211,153,0.06) 0%, transparent 65%); pointer-events: none;
+}
+
+.ql-hero-inner {
+  max-width: var(--ql-max-width); margin: 0 auto; padding: 0 40px; position: relative; z-index: 1;
+}
+
+.ql-hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--ql-bg-primary); color: var(--ql-accent);
+  font-size: 0.82rem; font-weight: 600; padding: 8px 20px;
+  border-radius: 100px; margin-bottom: 28px;
+  border: 1px solid var(--ql-accent-light); letter-spacing: 0.04em;
+  box-shadow: var(--ql-shadow-sm);
+}
+
+.ql-hero-title {
+  font-size: 3.5rem; font-weight: 800; color: var(--ql-text-primary);
+  margin-bottom: 24px; letter-spacing: -0.03em; line-height: 1.15;
+  background: linear-gradient(135deg, var(--ql-text-primary) 0%, #334155 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.ql-hero-subtitle {
+  font-size: 1.18rem; color: var(--ql-text-secondary);
+  max-width: 560px; margin: 0 auto 44px; line-height: 1.85;
+}
+
+.ql-hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+/* Buttons */
+.ql-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 36px; border-radius: var(--ql-radius);
+  font-size: 0.95rem; font-weight: 600; text-decoration: none;
+  transition: all 0.3s var(--ql-transition); cursor: pointer; border: none; letter-spacing: 0.02em;
+}
+
+.ql-btn-primary {
+  background: linear-gradient(145deg, #34D399, #10B981); color: #fff;
+  box-shadow: var(--ql-shadow-accent);
+}
+
+.ql-btn-primary:hover {
+  background: linear-gradient(145deg, #10B981, #059669);
+  box-shadow: 0 6px 28px rgba(16,185,129,0.35); transform: translateY(-2px);
+}
+
+.ql-btn-secondary {
+  background: var(--ql-bg-primary); color: var(--ql-text-primary);
+  border: 1.5px solid var(--ql-border); box-shadow: var(--ql-shadow-sm);
+}
+
+.ql-btn-secondary:hover {
+  border-color: var(--ql-accent); color: var(--ql-accent-dark);
+  background: var(--ql-accent-bg); box-shadow: var(--ql-shadow-md); transform: translateY(-2px);
+}
+
+.ql-btn svg { width: 18px; height: 18px; }
+
+/* Sections */
+.ql-section { padding: 88px 0; }
+.ql-section-white { background: var(--ql-bg-primary); }
+
+.ql-section-title {
+  font-size: 2rem; font-weight: 750; color: var(--ql-text-primary);
+  text-align: center; margin-bottom: 14px; letter-spacing: -0.02em;
+}
+
+.ql-section-desc {
+  text-align: center; color: var(--ql-text-secondary); font-size: 1.05rem;
+  margin-bottom: 56px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.75;
+}
+
+/* Feature Grid */
+.ql-feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+.ql-feature {
+  background: var(--ql-bg-primary); border: 1px solid var(--ql-border);
+  border-radius: var(--ql-radius-lg); padding: 36px 30px;
+  transition: all 0.35s var(--ql-transition); position: relative; overflow: hidden;
+}
+
+.ql-feature::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--ql-accent), #34D399);
+  opacity: 0; transition: opacity 0.35s var(--ql-transition);
+}
+
+.ql-feature:hover { box-shadow: var(--ql-shadow-lg); transform: translateY(-6px); border-color: transparent; }
+.ql-feature:hover::before { opacity: 1; }
+
+.ql-feature-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+  background: linear-gradient(145deg, var(--ql-accent-light), #A7F3D0);
+  color: var(--ql-accent-dark); transition: transform 0.3s var(--ql-transition);
+}
+
+.ql-feature:hover .ql-feature-icon { transform: scale(1.08); }
+.ql-feature-icon svg { width: 24px; height: 24px; color: var(--ql-accent); }
+.ql-feature h3 { font-size: 1.08rem; font-weight: 650; color: var(--ql-text-primary); margin-bottom: 10px; }
+.ql-feature p { font-size: 0.9rem; color: var(--ql-text-secondary); line-height: 1.75; margin: 0; }
+
+/* Steps */
+.ql-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; position: relative; }
+
+.ql-steps::before {
+  content: ''; position: absolute; top: 32px; left: 14%; right: 14%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ql-accent), transparent);
+  z-index: 0; opacity: 0.4;
+}
+
+.ql-step { text-align: center; position: relative; z-index: 1; }
+
+.ql-step-num {
+  width: 64px; height: 64px; background: var(--ql-bg-primary);
+  border: 2.5px solid var(--ql-accent); color: var(--ql-accent);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; font-weight: 800; margin: 0 auto 20px;
+  transition: all 0.35s var(--ql-transition); box-shadow: var(--ql-shadow-sm);
+}
+
+.ql-step:hover .ql-step-num {
+  background: linear-gradient(145deg, #34D399, #10B981); color: #fff;
+  border-color: transparent; box-shadow: var(--ql-shadow-accent); transform: scale(1.1);
+}
+
+.ql-step h3 { font-size: 1rem; font-weight: 650; color: var(--ql-text-primary); margin-bottom: 8px; }
+.ql-step p { font-size: 0.88rem; color: var(--ql-text-secondary); line-height: 1.65; }
+
+/* Cards (support page) */
+.ql-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 56px; }
+
+.ql-card {
+  background: var(--ql-bg-primary); border: 1px solid var(--ql-border);
+  border-radius: var(--ql-radius-lg); padding: 40px 30px; text-align: center;
+  transition: all 0.35s var(--ql-transition); position: relative; overflow: hidden;
+}
+
+.ql-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--ql-accent), #34D399);
+  opacity: 0; transition: opacity 0.35s var(--ql-transition);
+}
+
+.ql-card:hover { box-shadow: var(--ql-shadow-lg); transform: translateY(-6px); border-color: transparent; }
+.ql-card:hover::after { opacity: 1; }
+
+.ql-card-icon {
+  width: 60px; height: 60px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px; background: linear-gradient(145deg, var(--ql-accent-light), #A7F3D0);
+  color: var(--ql-accent-dark); transition: transform 0.3s var(--ql-transition);
+}
+
+.ql-card:hover .ql-card-icon { transform: scale(1.1); }
+.ql-card-icon svg { width: 28px; height: 28px; color: var(--ql-accent); }
+.ql-card h3 { font-size: 1.1rem; font-weight: 650; color: var(--ql-text-primary); margin-bottom: 12px; }
+.ql-card p { font-size: 0.9rem; color: var(--ql-text-secondary); line-height: 1.75; margin-bottom: 16px; }
+
+.ql-link {
+  color: var(--ql-accent); font-weight: 600; text-decoration: none; font-size: 0.9rem;
+  transition: all 0.25s var(--ql-transition); display: inline-flex; align-items: center; gap: 4px;
+}
+.ql-link:hover { color: var(--ql-accent-dark); gap: 8px; }
+
+/* Page title */
+.ql-page-title {
+  font-size: 2.5rem; font-weight: 750; color: var(--ql-text-primary);
+  text-align: center; padding-top: 64px; margin-bottom: 14px; letter-spacing: -0.02em;
+}
+
+.ql-page-desc {
+  text-align: center; color: var(--ql-text-secondary); font-size: 1.08rem;
+  margin-bottom: 56px; line-height: 1.75; max-width: 480px; margin-left: auto; margin-right: auto;
+}
+
+/* FAQ */
+.ql-faq { padding: 80px 0; }
+
+.ql-faq-list {
+  max-width: 740px; margin: 0 auto; background: var(--ql-bg-primary);
+  border-radius: var(--ql-radius-lg); border: 1px solid var(--ql-border);
+  overflow: hidden; box-shadow: var(--ql-shadow-sm);
+}
+
+.ql-faq-item { border-bottom: 1px solid var(--ql-border-light); }
+.ql-faq-item:last-child { border-bottom: none; }
+
+.ql-faq-item summary {
+  padding: 22px 30px; font-size: 0.95rem; font-weight: 600; color: var(--ql-text-primary);
+  cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
+  transition: all 0.25s var(--ql-transition);
+}
+
+.ql-faq-item summary:hover { background: var(--ql-accent-bg); color: var(--ql-accent-dark); padding-left: 34px; }
+.ql-faq-item summary::-webkit-details-marker { display: none; }
+
+.ql-faq-item summary::after {
+  content: ''; width: 20px; height: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-size: contain; background-repeat: no-repeat; flex-shrink: 0;
+  transition: transform 0.3s var(--ql-transition);
+}
+
+.ql-faq-item[open] summary::after { transform: rotate(180deg); }
+.ql-faq-item[open] summary { color: var(--ql-accent-dark); background: var(--ql-accent-bg); }
+.ql-faq-item .ql-faq-answer { padding: 0 30px 22px; font-size: 0.9rem; color: var(--ql-text-secondary); line-height: 1.85; }
+
+/* Footer */
+.ql-footer {
+  background: var(--ql-bg-primary); border-top: 1px solid var(--ql-border);
+  padding: 56px 40px 48px; margin-top: auto;
+}
+
+.ql-footer-inner {
+  max-width: var(--ql-max-width); margin: 0 auto;
+  display: grid; grid-template-columns: 1fr auto; align-items: flex-start; gap: 48px;
+}
+
+.ql-footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.ql-footer-company { font-size: 0.82rem; color: var(--ql-text-tertiary); margin-bottom: 4px; }
+.ql-footer-copyright { font-size: 0.82rem; color: var(--ql-text-tertiary); }
+
+.ql-footer-links { display: flex; gap: 48px; }
+
+.ql-footer-col h4 {
+  font-size: 0.78rem; font-weight: 650; color: var(--ql-text-primary);
+  margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.08em;
+}
+
+.ql-footer-col a {
+  display: block; color: var(--ql-text-secondary); text-decoration: none;
+  font-size: 0.88rem; padding: 5px 0; transition: all 0.25s var(--ql-transition);
+}
+
+.ql-footer-col a:hover { color: var(--ql-accent); padding-left: 4px; }
+
+/* Legal pages */
+.ql-legal-hero {
+  background: linear-gradient(175deg, #ECFDF5 0%, #D1FAE5 50%, var(--ql-bg-warm) 100%);
+  padding: 100px 40px 48px; text-align: center; position: relative; overflow: hidden;
+}
+
+.ql-legal-hero::before {
+  content: ''; position: absolute; top: -100px; right: -80px; width: 350px; height: 350px;
+  background: radial-gradient(circle, rgba(16,185,129,0.06) 0%, transparent 65%); pointer-events: none;
+}
+
+.ql-legal-hero h1 { font-size: 2.6rem; font-weight: 800; color: var(--ql-text-primary); margin-bottom: 12px; letter-spacing: -0.02em; }
+.ql-legal-hero .ql-legal-date { font-size: 0.85rem; color: var(--ql-text-tertiary); }
+
+.ql-legal {
+  max-width: 760px; margin: 0 auto; padding: 48px 40px 96px;
+}
+
+.ql-legal h1 { font-size: 2.4rem; font-weight: 750; color: var(--ql-text-primary); margin-bottom: 10px; letter-spacing: -0.02em; }
+
+.ql-legal .ql-legal-date {
+  font-size: 0.85rem; color: var(--ql-text-tertiary); margin-bottom: 44px;
+  padding-bottom: 28px; border-bottom: 2px solid var(--ql-border-light);
+}
+
+.ql-legal h2 {
+  font-size: 1.25rem; font-weight: 650; color: var(--ql-text-primary);
+  margin-top: 44px; margin-bottom: 16px; padding-left: 16px;
+  border-left: 3px solid var(--ql-accent); line-height: 1.4;
+}
+
+.ql-legal p, .ql-legal li { font-size: 0.94rem; color: var(--ql-text-secondary); line-height: 1.9; margin-bottom: 14px; }
+.ql-legal ul { padding-left: 22px; margin-bottom: 18px; }
+.ql-legal li { padding: 3px 0; }
+.ql-legal li strong { color: var(--ql-text-primary); font-weight: 600; }
+.ql-legal a { color: var(--ql-accent); text-decoration: none; font-weight: 500; transition: color 0.25s var(--ql-transition); }
+.ql-legal a:hover { color: var(--ql-accent-dark); text-decoration: underline; }
+
+/* About page */
+.ql-about-hero {
+  text-align: center; padding: 100px 40px 64px;
+  background: linear-gradient(175deg, #ECFDF5 0%, #D1FAE5 50%, var(--ql-bg-warm) 100%);
+  position: relative; overflow: hidden;
+}
+
+.ql-about-hero::before {
+  content: ''; position: absolute; top: 48px; left: 50%; transform: translateX(-50%);
+  width: 72px; height: 4px; background: linear-gradient(90deg, var(--ql-accent), #34D399); border-radius: 2px;
+}
+
+.ql-about-hero::after {
+  content: ''; position: absolute; top: -100px; right: -100px; width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(16,185,129,0.06) 0%, transparent 65%); pointer-events: none;
+}
+
+.ql-about-hero h1 { font-size: 2.8rem; font-weight: 800; color: var(--ql-text-primary); margin-bottom: 20px; margin-top: 24px; letter-spacing: -0.02em; }
+.ql-about-hero p { font-size: 1.12rem; color: var(--ql-text-secondary); max-width: 520px; margin: 0 auto; line-height: 1.85; }
+
+.ql-about-section { max-width: 760px; margin: 0 auto; padding: 60px 40px; }
+.ql-about-section h2 { font-size: 1.6rem; font-weight: 750; color: var(--ql-text-primary); margin-bottom: 20px; letter-spacing: -0.01em; }
+.ql-about-section p { font-size: 0.96rem; color: var(--ql-text-secondary); line-height: 1.9; margin-bottom: 18px; }
+.ql-about-section a { color: var(--ql-accent); font-weight: 500; transition: color 0.25s var(--ql-transition); }
+.ql-about-section a:hover { color: var(--ql-accent-dark); text-decoration: underline; }
+
+.ql-about-values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+
+.ql-about-value {
+  background: var(--ql-bg-primary); border: 1px solid var(--ql-border);
+  border-radius: var(--ql-radius-lg); padding: 32px 26px;
+  transition: all 0.35s var(--ql-transition); position: relative; overflow: hidden;
+}
+
+.ql-about-value::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--ql-accent), #34D399);
+  opacity: 0; transition: opacity 0.35s var(--ql-transition);
+}
+
+.ql-about-value:hover { box-shadow: var(--ql-shadow-lg); transform: translateY(-6px); border-color: transparent; }
+.ql-about-value:hover::before { opacity: 1; }
+
+.ql-about-value h3 {
+  font-size: 1.08rem; font-weight: 650; color: var(--ql-text-primary); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.ql-about-value h3::before {
+  content: ''; display: inline-block; width: 10px; height: 10px;
+  background: linear-gradient(145deg, var(--ql-accent), #34D399); border-radius: 50%; flex-shrink: 0;
+}
+
+.ql-about-value p { font-size: 0.9rem; color: var(--ql-text-secondary); line-height: 1.75; margin: 0; }
+
+/* Download buttons platform icons */
+.ql-download-icon { width: 20px; height: 20px; fill: currentColor; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ql-hero { padding: 72px 0 52px; }
+  .ql-hero-title { font-size: 2.2rem; }
+  .ql-hero-subtitle { font-size: 1rem; }
+  .ql-hero-inner { padding: 0 24px; }
+  .ql-section { padding: 56px 0; }
+  .ql-section-title { font-size: 1.5rem; }
+  .ql-container { padding: 0 24px; }
+  .ql-feature-grid, .ql-card-grid { grid-template-columns: 1fr; gap: 16px; }
+  .ql-steps { grid-template-columns: 1fr; gap: 20px; }
+  .ql-steps::before { display: none; }
+  .ql-footer-inner { grid-template-columns: 1fr; text-align: center; gap: 32px; }
+  .ql-footer-links { justify-content: center; flex-wrap: wrap; gap: 28px; }
+  .ql-page-title { font-size: 1.8rem; padding-top: 48px; }
+  .ql-about-values { grid-template-columns: 1fr; gap: 16px; }
+  .ql-about-hero h1 { font-size: 2rem; }
+  .ql-about-hero { padding: 72px 24px 48px; }
+  .ql-about-section { padding: 40px 24px; }
+  .ql-nav { gap: 2px; }
+  .ql-nav-link { padding: 6px 12px; font-size: 0.82rem; }
+  .ql-header-inner { padding: 0 20px; }
+  .ql-legal { padding: 36px 24px 64px; }
+  .ql-legal h1 { font-size: 1.8rem; }
+  .ql-legal h2 { font-size: 1.12rem; margin-top: 36px; }
+  .ql-legal-hero { padding: 80px 24px 36px; }
+  .ql-legal-hero h1 { font-size: 2rem; }
+  .ql-footer { padding: 40px 24px; }
+}
+
+@media (max-width: 480px) {
+  .ql-steps { grid-template-columns: 1fr; }
+  .ql-hero-actions { flex-direction: column; align-items: center; }
+  .ql-btn { width: 100%; justify-content: center; }
+  .ql-hero-title { font-size: 1.8rem; }
+  .ql-hero { padding: 56px 0 40px; }
+  .ql-about-hero h1 { font-size: 1.6rem; }
+  .ql-page-title { font-size: 1.5rem; }
+  .ql-legal-hero { padding: 72px 20px 28px; }
+  .ql-legal-hero h1 { font-size: 1.7rem; }
+}

@@ -1,0 +1,219 @@
+/* ============================================
+   标题栏样式
+   ============================================ */
+
+.titlebar {
+  height: 40px;
+  background: var(--gradient-primary, linear-gradient(135deg, #10B981 0%, #14B8A6 100%));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.titlebar.draggable {
+  -webkit-app-region: drag;
+}
+
+.titlebar .no-drag {
+  -webkit-app-region: no-drag;
+}
+
+.titlebar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-inverse, #FFFFFF);
+}
+
+.titlebar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.titlebar-user {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.titlebar-user:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.titlebar-user.logged-in {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.titlebar-user-avatar {
+  font-size: 16px;
+}
+
+.titlebar-user-name {
+  font-size: 12px;
+  color: var(--text-inverse, #FFFFFF);
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.titlebar-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.titlebar-settings-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  font-size: 16px;
+}
+
+.titlebar-settings-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.titlebar-sync-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  font-size: 16px;
+}
+
+.titlebar-sync-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.titlebar-sync-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.titlebar-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--text-inverse, #FFFFFF);
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.titlebar-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.titlebar-btn.close:hover {
+  background: var(--error-color, #EF4444);
+}
+
+/* 用户菜单 */
+.user-menu {
+  background: var(--bg-primary, #FFFFFF);
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg, 0 4px 20px rgba(0, 0, 0, 0.15));
+  min-width: 200px;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.user-menu-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg-secondary, #F8FAFC);
+}
+
+.user-menu-avatar {
+  font-size: 32px;
+}
+
+.user-menu-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.user-menu-name {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #1E293B !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.user-menu-email {
+  font-size: 12px !important;
+  color: #64748B !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.user-menu-divider {
+  height: 1px;
+  background: var(--border-color, #E2E8F0);
+}
+
+.user-menu-item {
+  padding: 12px 16px;
+  font-size: 14px !important;
+  color: #1E293B !important;
+  cursor: pointer;
+  transition: background 0.2s;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.user-menu-item:hover {
+  background: var(--bg-tertiary, #F1F5F9);
+}
+
+.user-menu-item.danger {
+  color: var(--error-color, #EF4444);
+}
+
+.user-menu-item.danger:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
