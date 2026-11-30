@@ -1,6 +1,22 @@
-﻿# Qling Client
+<div align="center">
 
-[中文](#中文) | [English](#english)
+<img src="docs/assets/banner.gif" alt="Qling Client: from chatting with AI to using AI apps" width="100%" />
+
+<h3>让 AI 从文本聊天升级为可交互应用 · From chatting with AI to using AI apps</h3>
+
+<p>Qling 桌面 AI 平台的开源客户端（Electron + React）：AI 的回答可以是按钮、表单、滑块组成的界面，能力封装成 Q-App 分发复用。<br/>
+The open-source desktop client of the Qling AI platform: answers become interactive UI, and capabilities ship as reusable Q-Apps.</p>
+
+[![Stars](https://img.shields.io/github/stars/HoneyMeta/Qling-client?style=flat-square&logo=github&color=yellow)](https://github.com/HoneyMeta/Qling-client/stargazers)
+[![Electron](https://img.shields.io/badge/Electron-33-47848F?style=flat-square&logo=electron&logoColor=white)](package.json)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](package.json)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
+[![License](https://img.shields.io/github/license/HoneyMeta/Qling-client?style=flat-square)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/HoneyMeta/Qling-client?style=flat-square)](https://github.com/HoneyMeta/Qling-client/commits)
+
+[中文](#中文) · [English](#english)
+
+</div>
 
 ## 中文
 
@@ -88,6 +104,10 @@ Q-App 运行在客户端内置运行时中，常见两种模式:
 - **自定义界面模式（Custom Mode）**: 使用 HTML 页面，通过注入的 `app` 对象访问 AI、存储和文件能力。
 
 ### 项目结构
+
+<p align="center">
+  <img src="docs/assets/architecture.webp" alt="Qling Client 架构" width="100%" />
+</p>
 
 ```text
 src/
@@ -203,6 +223,10 @@ npm run pack:dir
 - **Custom Mode**: HTML-based app using injected `app` APIs for AI, storage, and filesystem.
 
 ### Project Structure
+
+<p align="center">
+  <img src="docs/assets/architecture.webp" alt="Qling Client architecture" width="100%" />
+</p>
 
 ```text
 src/
